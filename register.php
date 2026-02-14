@@ -31,6 +31,27 @@
                         <label>Full Name</label>
                         <input type="text" id="full_name" class="form-control" placeholder="Enter Full Name" required>
                     </div>
+
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select id="role" class="form-control" onchange="toggleRoleFields()" required>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="student_id_group">
+                        <label>Student ID</label>
+                        <input type="text" id="student_id" class="form-control" placeholder="Enter Student ID">
+                    </div>
+
+                    <div class="form-group" id="department_group" style="display: none;">
+                        <label>Department</label>
+                        <input type="text" id="department" class="form-control"
+                            placeholder="Enter Department (e.g. Science)">
+                    </div>
+
                     <div class="form-group">
                         <label>Username</label>
                         <input type="text" id="username" class="form-control" placeholder="Choose Username" required>
@@ -66,6 +87,23 @@
                     </div>
                     <button type="submit" class="btn btn-primary" style="width: 100%;">CREATE ACCOUNT</button>
                 </form>
+
+                <script>
+                    function toggleRoleFields() {
+                        const role = document.getElementById('role').value;
+                        const studentGroup = document.getElementById('student_id_group');
+                        const deptGroup = document.getElementById('department_group');
+
+                        studentGroup.style.display = 'none';
+                        deptGroup.style.display = 'none';
+
+                        if (role === 'student') {
+                            studentGroup.style.display = 'block';
+                        } else if (role === 'teacher') {
+                            deptGroup.style.display = 'block';
+                        }
+                    }
+                </script>
 
                 <p style="margin-top: 2rem; font-weight: 700; font-size: 0.9rem;">
                     ALREADY VERIFIED? <a href="login.php" style="color: var(--accent); text-decoration: none;">LOGIN

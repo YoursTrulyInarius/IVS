@@ -11,7 +11,7 @@ $db = $database->getConnection();
 $data = json_decode(file_get_contents("php://input"));
 
 if (!empty($data->username) && !empty($data->password)) {
-    $query = "SELECT id, username, password_hash, full_name FROM users WHERE username = :username LIMIT 0,1";
+    $query = "SELECT id, username, password_hash, full_name, role, student_id, department FROM users WHERE username = :username LIMIT 0,1";
     $stmt = $db->prepare($query);
     $stmt->bindParam(':username', $data->username);
     $stmt->execute();
@@ -22,6 +22,7 @@ if (!empty($data->username) && !empty($data->password)) {
             session_start();
             $_SESSION['user_id'] = $row['id'];
             $_SESSION['username'] = $row['username'];
+            $_SESSION['role'] = $row['role'];
 
             http_response_code(200);
             echo json_encode([
@@ -30,7 +31,10 @@ if (!empty($data->username) && !empty($data->password)) {
                 "user" => [
                     "id" => $row['id'],
                     "username" => $row['username'],
-                    "full_name" => $row['full_name']
+                    "full_name" => $row['full_name'],
+                    "role" => $row['role'],
+                    "student_id" => $row['student_id'],
+                    "department" => $row['department']
                 ]
             ]);
         } else {

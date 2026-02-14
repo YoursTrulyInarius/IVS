@@ -80,7 +80,10 @@ async function handleRegister(e) {
         username: document.getElementById('username').value,
         email: document.getElementById('email').value,
         password: password,
-        full_name: document.getElementById('full_name').value
+        full_name: document.getElementById('full_name').value,
+        role: document.getElementById('role').value,
+        student_id: document.getElementById('student_id').value,
+        department: document.getElementById('department').value
     };
 
 
@@ -130,7 +133,12 @@ async function handleLogin(e) {
             // Save user info to local storage for convenience
             localStorage.setItem('user', JSON.stringify(result.user));
             showAlert('Login successful!', 'success');
-            window.location.href = 'dashboard.php';
+
+            if (result.user.role === 'admin') {
+                window.location.href = 'admin.php';
+            } else {
+                window.location.href = 'dashboard.php';
+            }
         } else {
             showAlert(result.message, 'error');
         }

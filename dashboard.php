@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,7 +42,8 @@
             font-size: 0.9rem;
         }
 
-        .sidebar-nav a:hover, .sidebar-nav a.active {
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
             background: var(--bg-light);
             border-left-color: var(--primary);
             color: var(--primary);
@@ -71,13 +73,17 @@
         }
     </style>
 </head>
+
 <body>
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.php" class="auth-logo" style="margin-bottom: 0;">IVS.SYSTEM</a>
             <div style="display: flex; align-items: center; gap: 20px;">
-                <span id="user-name-display" style="font-weight: 900; color: var(--primary); font-size: 0.8rem; letter-spacing: 1px;">USERID: LOADING</span>
-                <button onclick="handleLogout()" class="btn btn-primary" style="padding: 8px 15px; font-size: 0.7rem;">TERMINATE SESSION</button>
+                <span id="user-name-display"
+                    style="font-weight: 900; color: var(--primary); font-size: 0.8rem; letter-spacing: 1px;">USERID:
+                    LOADING</span>
+                <button onclick="handleLogout()" class="btn btn-primary"
+                    style="padding: 8px 15px; font-size: 0.7rem;">TERMINATE SESSION</button>
             </div>
         </div>
     </nav>
@@ -95,11 +101,12 @@
 
         <main class="content-card">
             <h1 class="content-title">IDENTITY VERIFICATION</h1>
-            
+
             <div id="alert-box" class="alert" style="display: none;"></div>
 
             <div id="verification-content">
-                <p style="color: var(--text-light); margin-bottom: 30px;">Initialize your identity verification by uploading official government documentation below.</p>
+                <p style="color: var(--text-light); margin-bottom: 30px;">Initialize your identity verification by
+                    uploading official government documentation below.</p>
             </div>
 
             <div id="verification-form-container" style="display: none;">
@@ -115,17 +122,21 @@
 
                     <div class="form-group">
                         <label>DOCUMENT UPLOAD</label>
-                        <div style="border: 2px solid var(--border); padding: 50px; text-align: center; background: var(--bg-light); cursor: pointer;" 
-                             onclick="document.getElementById('document').click()">
-                            <p style="font-weight: 900; font-size: 0.8rem; color: var(--primary);">SELECT OFFICIAL DOCUMENT</p>
-                            <p style="color: var(--text-light); font-size: 0.8rem; margin-top: 10px;">PDF, JPG, or PNG (MAX 10MB)</p>
-                            <input type="file" id="document" style="display: none;" accept="image/*,.pdf" required onchange="this.previousElementSibling.previousElementSibling.textContent = this.files[0].name">
+                        <div style="border: 2px solid var(--border); padding: 50px; text-align: center; background: var(--bg-light); cursor: pointer;"
+                            onclick="document.getElementById('document').click()">
+                            <p style="font-weight: 900; font-size: 0.8rem; color: var(--primary);">SELECT OFFICIAL
+                                DOCUMENT</p>
+                            <p style="color: var(--text-light); font-size: 0.8rem; margin-top: 10px;">PDF, JPG, or PNG
+                                (MAX 10MB)</p>
+                            <input type="file" id="document" style="display: none;" accept="image/*,.pdf" required
+                                onchange="this.previousElementSibling.previousElementSibling.textContent = this.files[0].name">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label>ADDITIONAL CONTEXT</label>
-                        <textarea id="notes" class="form-control" rows="4" placeholder="Enter any relevant comments for verification officers..."></textarea>
+                        <textarea id="notes" class="form-control" rows="4"
+                            placeholder="Enter any relevant comments for verification officers..."></textarea>
                     </div>
 
                     <button type="submit" class="btn btn-primary" style="width: 100%;">SUBMIT FOR REVIEW</button>
@@ -140,10 +151,18 @@
         window.addEventListener('load', () => {
             loadDashboard();
             const user = JSON.parse(localStorage.getItem('user'));
-            if(user) {
-                document.getElementById('user-name-display').textContent = `USER ACCESS: ${user.full_name.toUpperCase()}`;
+            if (user) {
+                document.getElementById('user-name-display').innerHTML = `
+                    ${user.full_name.toUpperCase()} <br>
+                    <span style="font-size: 0.6rem; opacity: 0.8;">
+                        ${user.role.toUpperCase()} 
+                        ${user.student_id ? '| ID: ' + user.student_id : ''}
+                        ${user.department ? '| DEPT: ' + user.department : ''}
+                    </span>
+                `;
             }
         });
     </script>
 </body>
+
 </html>
