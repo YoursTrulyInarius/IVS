@@ -5,7 +5,7 @@ header("Content-Type: application/json; charset=UTF-8");
 class Database
 {
     private $host = "localhost";
-    private $db_name = "ivs_db";
+    private $db_name = "sivs_db";
     private $username = "root";
     private $password = "";
     public $conn;

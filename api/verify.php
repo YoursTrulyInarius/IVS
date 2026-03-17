@@ -45,11 +45,12 @@ if (
     $fake_path = "uploads/" . $user_id . "_" . time() . ".jpg";
 
     // Insert verification request
-    $query = "INSERT INTO verifications SET user_id=:user_id, document_type=:doc_type, document_path=:doc_path, notes=:notes";
+    $query = "INSERT INTO verifications SET user_id=:user_id, document_type=:doc_type, document_data=:doc_data, document_path=:doc_path, notes=:notes";
     $stmt = $db->prepare($query);
 
     $stmt->bindParam(":user_id", $user_id);
     $stmt->bindParam(":doc_type", $doc_type);
+    $stmt->bindParam(":doc_data", $data->document_data);
     $stmt->bindParam(":doc_path", $fake_path);
     $stmt->bindParam(":notes", $notes);
 
@@ -58,7 +59,7 @@ if (
         echo json_encode(["status" => "success", "message" => "Verification request submitted."]);
     } else {
         http_response_code(503);
-        echo json_encode(["status" => "error", "message" => "Unable to submit verification."]);
+        echo json_encode(["status" => "error", "message" => "Unable to submit verification. " . print_r($stmt->errorInfo(), true)]);
     }
 } else {
     http_response_code(400);

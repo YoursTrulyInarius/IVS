@@ -4,24 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | IVS</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Login | SIVS</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=2.1">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
     <div class="auth-wrapper">
         <div class="auth-side-image animate-fade">
             <a href="index.php"
-                style="color: white; text-decoration: none; font-weight: 900; margin-bottom: 2rem; display: block;">IVS.SYSTEM</a>
-            <h1>SYSTEM<br>ACCESS</h1>
-            <p>Welcome back to the Identity Verification System. Please sign in with your secure credentials to manage
-                your status.</p>
+                style="color: white; text-decoration: none; font-weight: 900; margin-bottom: 2rem; display: block;">SIVS.ACCESS</a>
+            <h1>SECURE<br>STUDENT PORTAL</h1>
+            <p>Welcome back to the Student Identity Verification System. Please sign in with your secure credentials to manage your verification status.</p>
         </div>
         <div class="auth-side-form animate-slide-right">
             <div class="auth-form-container">
-                <h2 style="font-weight: 900; font-size: 2rem; margin-bottom: 0.5rem; color: var(--primary);">LOGIN</h2>
-                <p style="color: var(--text-light); margin-bottom: 2rem;">Provide your secure credentials.</p>
+                <h2 style="font-weight: 900; font-size: 2rem; margin-bottom: 0.5rem; color: var(--primary);">WELCOME BACK</h2>
+                <p style="color: var(--text-light); margin-bottom: 2rem;">Sign in to your student verification account.</p>
 
                 <div id="alert-box" class="alert" style="display: none;"></div>
 
@@ -36,31 +36,29 @@
                             <input type="password" id="password" class="form-control" placeholder="••••••••" required>
                             <span class="toggle-password" onclick="togglePassword('password', this)">
                                 <svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
                                 </svg>
                             </span>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Confirm Password</label>
+                        <label>Confirm Identity Password</label>
                         <div class="password-container">
                             <input type="password" id="confirm_password" class="form-control" placeholder="••••••••"
                                 required>
                             <span class="toggle-password" onclick="togglePassword('confirm_password', this)">
                                 <svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
                                 </svg>
                             </span>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">ACCESS SYSTEM</button>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">LOGIN TO SIVS</button>
                 </form>
 
                 <p style="margin-top: 2rem; font-weight: 700; font-size: 0.9rem;">
-                    NEW USER? <a href="register.php" style="color: var(--accent); text-decoration: none;">START
-                        ENROLLMENT</a>
+                    NOT REGISTERED? <a href="register.php" style="color: var(--accent); text-decoration: none;">START
+                        VERIFICATION</a>
                 </p>
             </div>
         </div>

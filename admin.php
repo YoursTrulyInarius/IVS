@@ -4,207 +4,313 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Console | IVS</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
-    <style>
-        .admin-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 30px;
-            border: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 900;
-            color: var(--primary);
-            display: block;
-        }
-
-        .stat-label {
-            font-weight: 700;
-            color: var(--text-light);
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-        }
-
-        .verification-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border: 1px solid var(--border);
-        }
-
-        .verification-table th,
-        .verification-table td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .verification-table th {
-            background: var(--bg-light);
-            font-weight: 900;
-            color: var(--text-light);
-            font-size: 0.8rem;
-        }
-
-        .action-btn {
-            padding: 5px 10px;
-            border: none;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.7rem;
-        }
-
-        .btn-approve {
-            background: #d4edda;
-            color: #155724;
-        }
-
-        .btn-reject {
-            background: #f8d7da;
-            color: #721c24;
-        }
-    </style>
+    <title>Admin Dashboard | SIVS</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=2.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.php" class="auth-logo" style="margin-bottom: 0;">IVS.ADMIN</a>
-            <div style="display: flex; align-items: center; gap: 20px;">
-                <span id="user-name-display" style="font-weight: 900; color: var(--primary); font-size: 0.8rem;">ADMIN
-                    ACCESS</span>
-                <button onclick="handleLogout()" class="btn btn-primary"
-                    style="padding: 8px 15px; font-size: 0.7rem;">LOGOUT</button>
+    <div class="dashboard-wrapper" style="display: flex; min-height: 100vh;">
+        <!-- Persistent Sidebar -->
+        <aside class="sidebar" style="position: fixed; left: 0; top: 0; width: 260px; height: 100vh; background: #4f46e5; padding: 40px 24px; z-index: 9999; display: flex; flex-direction: column;">
+            <a href="admin.php" class="sidebar-logo" style="color: white; text-decoration: none; font-size: 1.5rem; font-weight: 900; margin-bottom: 50px; display: block;">SIVS.ADMIN</a>
+            
+            <nav class="sidebar-nav" style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="#" onclick="switchAdminSection('overview', this); return false;" class="active">SYSTEM OVERVIEW</a>
+                <a href="#" onclick="switchAdminSection('pending', this); return false;">PENDING APPROVALS</a>
+                <a href="#" onclick="switchAdminSection('directory', this); return false;">STUDENT DIRECTORY</a>
+                <a href="#" onclick="handleLogout(); return false;" style="margin-top: auto; color: #f87171; text-decoration: none; font-weight: 600;">LOGOUT</a>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace" style="flex: 1; margin-left: 260px; padding: 60px 80px; background: #f8fafc; min-height: 100vh;">
+            <header class="workspace-header" style="margin-bottom: 48px; border-bottom: 1px solid #e2e8f0; padding-bottom: 24px;">
+                <h1 id="current-section-title" style="font-size: 2.25rem; font-weight: 900; letter-spacing: -1px;">ADMINISTRATIVE CONSOLE</h1>
+                <p id="current-section-desc" style="color: #64748b; font-weight: 500;">Manage student verifications and system overview.</p>
+            </header>
+
+            <div id="alert-box" class="alert animate-fade" style="display: none; padding: 20px; border-radius: 8px; margin-bottom: 30px;"></div>
+
+            <!-- Overview Section -->
+            <div id="section-overview" class="admin-section animate-fade">
+                <h3 style="margin-bottom: 24px; font-weight: 800; color: var(--text-light); font-size: 0.8rem; letter-spacing: 1px;">SYSTEM ANALYTICS</h3>
+                <div class="stats-grid" id="stats-container">
+                    <!-- Stats loaded asynchronously -->
+                </div>
             </div>
-        </div>
-    </nav>
 
-    <div style="max-width: 1400px; margin: 0 auto; padding: 40px;">
-        <h1 style="margin-bottom: 30px; font-weight: 900; color: var(--primary);">SYSTEM OVERVIEW</h1>
+            <!-- Pending Section -->
+            <div id="section-pending" class="admin-section animate-fade" style="display: none;">
+                <h3 style="margin-bottom: 24px; font-weight: 800; color: var(--text-light); font-size: 0.8rem; letter-spacing: 1px;">PENDING VERIFICATIONS</h3>
+                <div id="pending-list" class="data-card">
+                    <p style="padding: 40px; color: var(--text-light); font-weight: 500;">Loading pending requests...</p>
+                </div>
+            </div>
 
-        <div class="admin-grid" id="stats-container">
-            <!-- Stats will be loaded here -->
-        </div>
+            <!-- Directory Section -->
+            <div id="section-directory" class="admin-section animate-fade" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h3 style="font-weight: 800; color: var(--text-light); font-size: 0.8rem; letter-spacing: 1px;">STUDENT DIRECTORY</h3>
+                    <input type="text" id="directory-search" placeholder="Search by name, email, or username..." 
+                           style="width: 350px; padding: 12px 20px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem;" 
+                           onkeyup="filterStudents()">
+                </div>
+                <div id="all-list" class="data-card">
+                    <p style="padding: 40px; color: var(--text-light); font-weight: 500;">Loading student directory...</p>
+                </div>
+            </div>
+        </main>
+    </div>
 
-        <h2 style="margin-bottom: 20px; font-weight: 900; color: var(--primary);">PENDING VERIFICATIONS</h2>
-        <div id="pending-list">
-            <p>Loading pending requests...</p>
+    <!-- Professional Integrated Modal -->
+    <div id="document-modal" class="modal-overlay">
+        <div class="modal-box animate-fade">
+            <header class="modal-header">
+                <h2 id="modal-title">REVIEW SUBMISSION</h2>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </header>
+            <div class="modal-body">
+                <div id="modal-body-content" class="doc-viewer">
+                    <!-- Document content loaded here -->
+                </div>
+                <div class="action-panel">
+                    <h4 style="font-size: 0.75rem; font-weight: 800; color: var(--text-light); text-transform: uppercase;">Decision Feedback</h4>
+                    <p style="margin-top: 8px; font-size: 0.85rem; color: var(--text-light);">Provide the student with instructions or reasons for your decision.</p>
+                    <textarea id="admin-comment" placeholder="Type here..."></textarea>
+                    
+                    <input type="hidden" id="current-request-id" value="">
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <button onclick="submitDecision('verified')" class="btn-action btn-primary" style="padding: 16px; font-weight: 800;">APPROVE STUDENT</button>
+                        <button onclick="submitDecision('rejected')" class="btn-action" style="padding: 16px; font-weight: 800; background: #f8fafc;">REJECT SUBMISSION</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <script src="assets/js/main.js"></script>
     <script>
+        let globalStudentList = [];
+        let pendingRequests = [];
+
         window.addEventListener('load', async () => {
             const user = JSON.parse(localStorage.getItem('user'));
             if (!user || user.role !== 'admin') {
                 window.location.href = 'login.php';
                 return;
             }
-            document.getElementById('user-name-display').textContent = `ADMIN: ${user.full_name.toUpperCase()}`;
             loadAdminStats();
         });
+
+        async function viewDocument(requestId) {
+            const request = pendingRequests.find(r => r.id === requestId);
+            if (!request) return;
+
+            const modal = document.getElementById('document-modal');
+            const body = document.getElementById('modal-body-content');
+            document.getElementById('modal-title').textContent = `${request.full_name.toUpperCase()} - VERIFICATION`;
+            
+            body.innerHTML = '<div style="text-align:center;"><p style="font-weight:700; color:var(--text-light);">Fetching document...</p></div>';
+            document.getElementById('current-request-id').value = requestId;
+            document.getElementById('admin-comment').value = '';
+            
+            modal.style.display = 'flex';
+
+            try {
+                const response = await getData(`${API_URL}/get_document.php?id=${requestId}`);
+                if (response.status === 'success') {
+                    const docData = response.document_data;
+                    if (!docData) {
+                        body.innerHTML = `<div style="padding:40px; color:var(--error);">Document source missing.</div>`;
+                    } else if (docData.startsWith('data:image')) {
+                        body.innerHTML = `<img src="${docData}" alt="Verification Document">`;
+                    } else {
+                        body.innerHTML = `<iframe src="${docData}" style="width:100%; height:500px; border:none;"></iframe>`;
+                    }
+                } else {
+                    body.innerHTML = `<div style="color:var(--error);">${response.message}</div>`;
+                }
+            } catch (e) {
+                body.innerHTML = `<div style="color:var(--error);">Failed to load document.</div>`;
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('document-modal').style.display = 'none';
+        }
+
+        function switchAdminSection(sectionId, element) {
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            element.classList.add('active');
+
+            const titles = {
+                'overview': 'ADMINISTRATIVE CONSOLE',
+                'pending': 'PENDING APPROVALS',
+                'directory': 'STUDENT DIRECTORY'
+            };
+            const descs = {
+                'overview': 'Monitor system performance and student statistics.',
+                'pending': 'Review and verify submitted student documents.',
+                'directory': 'Search and manage all registered students.'
+            };
+            
+            document.getElementById('current-section-title').textContent = titles[sectionId];
+            document.getElementById('current-section-desc').textContent = descs[sectionId];
+
+            document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
+            document.getElementById(`section-${sectionId}`).style.display = 'block';
+
+            loadAdminStats();
+        }
 
         async function loadAdminStats() {
             try {
                 const result = await getData(`${API_URL}/admin_stats.php`);
+                globalStudentList = result.all_students;
+                pendingRequests = result.pending_list || [];
 
                 // Render Stats
-                const statsHtml = `
-                    <div class="stat-card">
-                        <span class="stat-number">${result.stats.total_users}</span>
-                        <span class="stat-label">TOTAL USERS</span>
+                document.getElementById('stats-container').innerHTML = `
+                    <div class="stat-box">
+                        <h4>Total Students</h4>
+                        <div class="count">${result.stats.total_users}</div>
                     </div>
-                    <div class="stat-card">
-                        <span class="stat-number" style="color: var(--accent);">${result.stats.pending}</span>
-                        <span class="stat-label">PENDING REVIEW</span>
+                    <div class="stat-box">
+                        <h4>Pending Review</h4>
+                        <div class="count" style="color: var(--accent);">${result.stats.pending}</div>
                     </div>
-                    <div class="stat-card">
-                        <span class="stat-number" style="color: green;">${result.stats.verified}</span>
-                        <span class="stat-label">VERIFIED</span>
+                    <div class="stat-box">
+                        <h4>Verified</h4>
+                        <div class="count" style="color: var(--success);">${result.stats.verified}</div>
                     </div>
-                    <div class="stat-card">
-                        <span class="stat-number" style="color: red;">${result.stats.rejected}</span>
-                        <span class="stat-label">REJECTED</span>
+                    <div class="stat-box">
+                        <h4>Rejected</h4>
+                        <div class="count" style="color: var(--error);">${result.stats.rejected}</div>
                     </div>
                 `;
-                document.getElementById('stats-container').innerHTML = statsHtml;
 
-                // Render Pending List
-                if (result.pending_list.length > 0) {
-                    let tableHtml = `
-                        <table class="verification-table">
-                            <thead>
-                                <tr>
-                                    <th>USER</th>
-                                    <th>ROLE</th>
-                                    <th>ID / DEPT</th>
-                                    <th>DOC TYPE</th>
-                                    <th>DATE</th>
-                                    <th>ACTIONS</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                    `;
-
-                    result.pending_list.forEach(item => {
-                        tableHtml += `
+                // Render Pending
+                if (pendingRequests.length > 0) {
+                    let html = `<table class="data-table"><thead><tr><th>Name</th><th>Document</th><th>Date</th><th style="text-align:right;">Actions</th></tr></thead><tbody>`;
+                    pendingRequests.forEach(item => {
+                        html += `
                             <tr>
-                                <td>${item.full_name}</td>
-                                <td><span class="status-badge" style="background:var(--bg-light); color:var(--text-dark);">${item.role.toUpperCase()}</span></td>
-                                <td>${item.student_id ? 'ID: ' + item.student_id : (item.department ? 'DEPT: ' + item.department : 'N/A')}</td>
-                                <td>${item.document_type}</td>
+                                <td><a href="#" onclick="viewDocument(${item.id}); return false;" style="color: var(--text-dark); font-weight:700; text-decoration:none; border-bottom: 2px solid var(--border);">${item.full_name}</a></td>
+                                <td><span class="status-label" style="background:#f1f5f9; color:var(--text-light);">${item.document_type.replace(/_/g, ' ')}</span></td>
                                 <td>${new Date(item.created_at).toLocaleDateString()}</td>
-                                <td>
-                                    <button onclick="updateStatus(${item.id}, 'verified')" class="action-btn btn-approve">APPROVE</button>
-                                    <button onclick="updateStatus(${item.id}, 'rejected')" class="action-btn btn-reject">REJECT</button>
+                                <td style="text-align:right;">
+                                    <button onclick="updateStatus(${item.id}, 'verified')" class="btn-action btn-primary">APPROVE</button>
+                                    <button onclick="updateStatus(${item.id}, 'rejected')" class="btn-action">REJECT</button>
                                 </td>
                             </tr>
                         `;
                     });
-
-                    tableHtml += `</tbody></table>`;
-                    document.getElementById('pending-list').innerHTML = tableHtml;
+                    html += `</tbody></table>`;
+                    document.getElementById('pending-list').innerHTML = html;
                 } else {
-                    document.getElementById('pending-list').innerHTML = '<div class="alert">No pending verifications.</div>';
+                    document.getElementById('pending-list').innerHTML = '<div style="padding:40px; color:var(--text-light);">No pending requests.</div>';
                 }
 
+                renderStudentList(globalStudentList);
             } catch (e) {
                 console.error(e);
-                showAlert('Failed to load admin stats', 'error');
+            }
+        }
+
+        function renderStudentList(students) {
+            if (students.length > 0) {
+                let html = `<table class="data-table"><thead><tr><th>Full Name</th><th>Username</th><th>Email Address</th><th style="text-align:right;">Status</th></tr></thead><tbody>`;
+                students.forEach(s => {
+                    const status = s.v_status || 'not_submitted';
+                    html += `
+                        <tr>
+                            <td style="font-weight:700;">${s.full_name}</td>
+                            <td>${s.username}</td>
+                            <td>${s.email}</td>
+                            <td style="text-align:right;"><span class="status-label status-${status}">${status.replace(/_/g, ' ')}</span></td>
+                        </tr>
+                    `;
+                });
+                html += `</tbody></table>`;
+                document.getElementById('all-list').innerHTML = html;
+            } else {
+                document.getElementById('all-list').innerHTML = '<div style="padding:40px; color:var(--text-light);">No students found.</div>';
+            }
+        }
+
+        function filterStudents() {
+            const query = document.getElementById('directory-search').value.toLowerCase();
+            const filtered = globalStudentList.filter(s => 
+                s.full_name.toLowerCase().includes(query) || 
+                s.email.toLowerCase().includes(query) || 
+                s.username.toLowerCase().includes(query)
+            );
+            renderStudentList(filtered);
+        }
+
+        async function submitDecision(status) {
+            const id = document.getElementById('current-request-id').value;
+            const notes = document.getElementById('admin-comment').value;
+            if (!id) return;
+
+            const result = await Swal.fire({
+                title: 'Are you sure?',
+                text: `You are about to ${status} this submission.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4f46e5',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: `Yes, ${status} it!`
+            });
+
+            if (result.isConfirmed) {
+                try {
+                    const res = await postData(`${API_URL}/update_status.php`, {
+                        verification_id: id,
+                        status: status,
+                        notes: notes
+                    });
+                    if (res.status === 'success') {
+                        closeModal();
+                        loadAdminStats();
+                        showAlert(`Student successfully ${status}.`, 'success');
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
             }
         }
 
         async function updateStatus(id, status) {
-            if (!confirm(`Are you sure you want to mark this as ${status.toUpperCase()}?`)) return;
+            const result = await Swal.fire({
+                title: 'Are you sure?',
+                text: `You want to mark this as ${status}?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#4f46e5',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, proceed'
+            });
 
-            try {
-                const result = await postData(`${API_URL}/update_status.php`, {
-                    verification_id: id,
-                    status: status
-                });
-
-                if (result.status === 'success') {
-                    showAlert('Status updated!', 'success');
-                    loadAdminStats(); // Reload
-                } else {
-                    showAlert(result.message, 'error');
+            if (result.isConfirmed) {
+                try {
+                    const res = await postData(`${API_URL}/update_status.php`, {
+                        verification_id: id,
+                        status: status,
+                        notes: ""
+                    });
+                    if (res.status === 'success') {
+                        loadAdminStats();
+                        showAlert('Status updated successfully.', 'success');
+                    }
+                } catch (e) {
+                    console.error(e);
                 }
-            } catch (e) {
-                showAlert('Error updating status', 'error');
             }
         }
     </script>
 </body>
 
-</html>
+</html>

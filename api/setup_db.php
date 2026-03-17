@@ -19,7 +19,7 @@ try {
 
     // Seed Admin
     $admin_pass = password_hash("admin123", PASSWORD_BCRYPT);
-    $stmt = $pdo->prepare("INSERT INTO ivs_db.users (username, email, password_hash, full_name, role) VALUES ('admin', 'admin@school.edu', :pass, 'System Administrator', 'admin') ON DUPLICATE KEY UPDATE password_hash=:pass");
+    $stmt = $pdo->prepare("INSERT INTO sivs_db.users (username, email, password_hash, full_name, role) VALUES ('admin', 'admin@school.edu', :pass, 'System Administrator', 'admin') ON DUPLICATE KEY UPDATE password_hash=:pass");
     $stmt->execute([':pass' => $admin_pass]);
 
     echo "Database setup complete. Admin user created (Pass: admin123).";

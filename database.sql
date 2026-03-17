@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS ivs_db;
-USE ivs_db;
+CREATE DATABASE IF NOT EXISTS sivs_db;
+USE sivs_db;
 
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -7,9 +7,8 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(100) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     full_name VARCHAR(100),
-    role ENUM('student', 'teacher', 'admin') DEFAULT 'student',
+    role ENUM('student', 'admin') DEFAULT 'student',
     student_id VARCHAR(20),
-    department VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

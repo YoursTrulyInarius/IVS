@@ -22,22 +22,10 @@ if (
     $username = htmlspecialchars(strip_tags($data->username));
     $email = htmlspecialchars(strip_tags($data->email));
     $full_name = htmlspecialchars(strip_tags($data->full_name));
-    $role = isset($data->role) ? htmlspecialchars(strip_tags($data->role)) : 'student';
-    $student_id = isset($data->student_id) ? htmlspecialchars(strip_tags($data->student_id)) : null;
-    $department = isset($data->department) ? htmlspecialchars(strip_tags($data->department)) : null;
+    $role = 'student'; // Force student role
+    $student_id = isset($data->student_id) && !empty($data->student_id) ? htmlspecialchars(strip_tags($data->student_id)) : null;
 
-    // Validate Status Logic
-    if ($role === 'student' && empty($student_id)) {
-        http_response_code(400);
-        echo json_encode(["status" => "error", "message" => "Student ID is required for students."]);
-        exit;
-    }
-
-    if ($role === 'teacher' && empty($department)) {
-        http_response_code(400);
-        echo json_encode(["status" => "error", "message" => "Department is required for teachers."]);
-        exit;
-    }
+    // Student ID is no longer mandatory for simple verification system
 
     // Check if user exists
     $check_query = "SELECT id FROM users WHERE username = :username OR email = :email";
@@ -53,7 +41,7 @@ if (
     }
 
     // Create User
-    $query = "INSERT INTO users SET username=:username, email=:email, password_hash=:password, full_name=:full_name, role=:role, student_id=:student_id, department=:department";
+    $query = "INSERT INTO users SET username=:username, email=:email, password_hash=:password, full_name=:full_name, role=:role, student_id=:student_id";
     $stmt = $db->prepare($query);
 
     $password_hash = password_hash($data->password, PASSWORD_BCRYPT);
@@ -64,7 +52,6 @@ if (
     $stmt->bindParam(":full_name", $full_name);
     $stmt->bindParam(":role", $role);
     $stmt->bindParam(":student_id", $student_id);
-    $stmt->bindParam(":department", $department);
 
     if ($stmt->execute()) {
         http_response_code(201);
